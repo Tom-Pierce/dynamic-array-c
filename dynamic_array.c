@@ -25,9 +25,16 @@ int da_append(DynamicArray *da, void *item) {
 }
 
 void da_free(DynamicArray *da) {
-    free(da->items);
+  free(da->items);
 
-    da->items = NULL;
-    da->count = 0;
-    da->capacity = 0;
+  da->items = NULL;
+  da->count = 0;
+  da->capacity = 0;
+}
+
+void *da_pop(DynamicArray *da) {
+  if (da->count == 0) {
+    return NULL;
+  }
+  return da->items[--da->count];
 }

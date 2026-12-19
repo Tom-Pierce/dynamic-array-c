@@ -16,4 +16,6 @@ int da_append(DynamicArray *da, void *item);
 
 void da_free(DynamicArray *da);
 
+void *da_pop(DynamicArray *da);
+
 #endif
